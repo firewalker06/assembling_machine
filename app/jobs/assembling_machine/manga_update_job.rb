@@ -5,15 +5,14 @@ module AssemblingMachine
     def perform
       chapters = []
       AssemblingMachine::MangaFeed.all.each do |manga|
-        request = Faraday.get(manga.feed_source)
+        request = Faraday.get(manga.source)
         feed = Nokogiri::XML(request.body)
         feed.xpath("//item").first.tap do |item|
           title = item.at_xpath("title").text
           description = item.at_xpath("description").text
-          chapter_title = "#{title} - #{description}"
 
-          if MangaTracker::Chapter.find_by(title: chapter_title).blank?
-            chapters << manga.chapters.create(title: "#{title} - #{description}")
+          if manga.chapters.find_by(title: title).blank?
+            chapters << manga.chapters.create(title: title, content: description, link: manga.reader_url)
           end
         end
       end
@@ -37,8 +36,8 @@ module AssemblingMachine
         chapters.map do |chapter|
           {
             type: "rich",
-            url: chapter.manga.reader_url,
-            title: chapter.title,
+            url: chapter.link,
+            title: "#{chapter.title} - #{chapter.content}",
             color: 1752220
           }
         end
