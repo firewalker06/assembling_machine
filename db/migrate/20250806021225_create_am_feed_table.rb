@@ -4,7 +4,7 @@ class CreateAmFeedTable < ActiveRecord::Migration[8.0]
       t.string :title, null: false
       t.string :source, null: false
       t.string :tag, null: false
-      t.text :options
+      t.json :options
 
       t.timestamps
     end
@@ -14,7 +14,7 @@ class CreateAmFeedTable < ActiveRecord::Migration[8.0]
       t.string :title, null: false
       t.string :link, null: false
       t.text :content, null: false
-      t.text :options
+      t.json :options
 
       t.timestamps
     end

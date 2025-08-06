@@ -16,7 +16,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_06_021225) do
     t.string "title", null: false
     t.string "link", null: false
     t.text "content", null: false
-    t.text "options"
+    t.json "options"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["feed_id"], name: "index_am_feed_items_on_feed_id"
@@ -26,7 +26,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_08_06_021225) do
     t.string "title", null: false
     t.string "source", null: false
     t.string "tag", null: false
-    t.text "options"
+    t.json "options"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
