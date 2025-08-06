@@ -7,6 +7,9 @@ gem "puma"
 
 gem "sqlite3"
 
+# Hard dependency for Rails task
+gem "propshaft"
+
 # Fetch and parse RSS Feed
 gem "faraday"
 

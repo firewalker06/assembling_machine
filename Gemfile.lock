@@ -159,6 +159,10 @@ GEM
       prettyprint
     prettyprint (0.2.0)
     prism (1.4.0)
+    propshaft (1.2.1)
+      actionpack (>= 7.0.0)
+      activesupport (>= 7.0.0)
+      rack
     psych (5.2.6)
       date
       stringio
@@ -278,6 +282,7 @@ DEPENDENCIES
   assembling_machine!
   dotenv-rails
   faraday
+  propshaft
   puma
   rubocop-rails-omakase
   sqlite3
