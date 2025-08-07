@@ -11,17 +11,11 @@ module AssemblingMachine
         feed = Nokogiri::XML(request.body)
         feed.remove_namespaces! # Remove namespaces to simplify XPath queries
 
-        Rails.logger.info "Processing YouTube feed: #{youtube.source}"
         feed.xpath("//entry").first.tap do |item|
-          Rails.logger.info "Item: #{item}"
-          # Extracting from the media:group element
           title = item.at_xpath("group/title").text
           description = item.at_xpath("group/description").text
           link = item.at_xpath("link/@href").value
 
-          Rails.logger.info "Title: #{title}"
-          Rails.logger.info "Description: #{description}"
-          Rails.logger.info "URL: #{item.at_xpath("link/@href").value}"
           if youtube.videos.find_by(title: title).blank?
             videos << youtube.videos.create(title: title, content: description, link: link)
           end
