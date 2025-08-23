@@ -22,14 +22,21 @@ module AssemblingMachine
         end
       end
 
-      http_client = Faraday.new(url: TYPEFULLY_API_URL) do |faraday|
+      typefully_api = Faraday.new(url: TYPEFULLY_API_URL) do |faraday|
                       faraday.request :json
                       faraday.response :logger, Logger.new(STDOUT), bodies: true # 👈 enables body logging
                       faraday.adapter Faraday.default_adapter
                     end
+
+      discord_webhook = Faraday.new(url: ENV.fetch("YOUTUBE_TRACKER_DISCORD_WEBHOOK_URL")) do |faraday|
+                        faraday.request :json
+                        faraday.response :logger, Logger.new(STDOUT), bodies: true # 👈 enables body logging
+                        faraday.adapter Faraday.default_adapter
+                      end
+
       if videos.present?
         videos.each do |video|
-          http_client.post do |request|
+          typefully_api.post do |request|
             request.headers = {
               "Content-Type": "application/json",
               "X-API-KEY": "Bearer #{ENV.fetch("TYPEFULLY_API_KEY")}"
@@ -38,6 +45,13 @@ module AssemblingMachine
               content: content_for_typefully(video),
               threadify: true
             }
+          end
+
+          discord_webhook.post do |request|
+            request.headers = { "Content-Type": "application/json" }
+            request.body = {
+              content: "<@&#{ENV.fetch("YOUTUBE_TRACKER_DISCORD_ROLE_ID")}>\n#{video.link}"
+            }.to_json
           end
         end
       end
